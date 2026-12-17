@@ -1,0 +1,37 @@
+# Starter Prometheus alert rules for NVIDIA GPU nodes using DCGM Exporter.
+# A small subset. Thresholds are starting points; adjust them for your GPUs.
+#
+# DCGM_FI_DEV_XID_ERRORS holds the last Xid code seen on the GPU, not a count.
+
+groups:
+  - name: gpu-starter
+    rules:
+      - alert: GPUFallenOffBus
+        expr: DCGM_FI_DEV_XID_ERRORS == 79
+        labels:
+          severity: critical
+        annotations:
+          summary: "GPU {{ $labels.gpu }} on {{ $labels.Hostname }} fell off the bus (Xid 79)"
+
+      - alert: GPUHighTemperature
+        expr: DCGM_FI_DEV_GPU_TEMP > 85
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "GPU {{ $labels.gpu }} on {{ $labels.Hostname }} above 85 C for 10 minutes"
+
+      - alert: GPUUncorrectableECCErrors
+        expr: increase(DCGM_FI_DEV_ECC_DBE_VOL_TOTAL[1h]) > 0
+        labels:
+          severity: critical
+        annotations:
+          summary: "Uncorrectable ECC error on GPU {{ $labels.gpu }} ({{ $labels.Hostname }})"
+
+      - alert: DCGMExporterDown
+        expr: up{job="dcgm-exporter"} == 0
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "DCGM Exporter on {{ $labels.instance }} is down"
