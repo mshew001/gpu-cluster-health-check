@@ -70,3 +70,11 @@ The full **GPU Cluster Validation & Monitoring Kit** adds:
 ## License
 
 MIT. See [LICENSE](LICENSE). NVIDIA, CUDA and DCGM are trademarks of NVIDIA Corporation. This project is independent and not affiliated with NVIDIA.
+
+## More Free HPC & AI Infra Starters
+
+Other free HPC and AI infra starters from me on GitHub:
+- [slurm-docker-practice-lab](https://github.com/mshew001/slurm-docker-practice-lab): 3-node Slurm 24.11 cluster in Docker Compose for your laptop
+- [hpc-ai-infra-interview-prep](https://github.com/mshew001/hpc-ai-infra-interview-prep): 25 HPC, Slurm and GPU interview questions with full answers
+- [private-ai-server-starter](https://github.com/mshew001/private-ai-server-starter): self-hosted Ollama + Open WebUI starter, GPU preflight script and VRAM cheat sheet
+All four full kits are in the [Complete HPC, GPU & Private AI Infrastructure Bundle](https://mshew001.gumroad.com/l/vilpea) for $89 ($136 if bought separately).
