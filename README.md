@@ -2,6 +2,8 @@
 
 A small, free health check for NVIDIA GPU nodes. One script tells you if the GPUs are visible, whether ECC or row remapping looks wrong, if a PCIe link is narrower than it should be, and whether the kernel log has Xid errors. It also comes with a short Xid cheat sheet and four starter Prometheus alert rules.
 
+![GPU Cluster Health Check terminal demo](assets/demo.gif)
+
 By Minda Shewangizaw. Generic material based on public NVIDIA documentation.
 
 > Note: the script was checked with shellcheck and tried with mock commands on a machine without GPUs. It has not been run on real GPU hardware yet, so try it on a test node first.
